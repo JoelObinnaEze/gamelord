@@ -36,8 +36,8 @@ importers:
         specifier: ^3.0.0
         version: 3.0.0(eslint@9.39.3(jiti@2.7.0))
       '@nkzw/oxlint-config':
-        specifier: ^2.0.1
-        version: 2.0.1(eslint@9.39.3(jiti@2.7.0))(oxlint@1.99.0)(typescript@5.9.3)
+        specifier: ^4.2.1
+        version: 4.2.1(eslint-plugin-perfectionist@5.14.0(eslint@9.39.3(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.3(jiti@2.7.0))(oxlint@1.99.0)
       '@typescript-eslint/eslint-plugin':
         specifier: ^8.77.0
         version: 8.77.0(@typescript-eslint/parser@8.56.1(eslint@9.39.3(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.3(jiti@2.7.0))(typescript@5.9.3)
@@ -844,11 +844,6 @@ packages:
       '@emnapi/core': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
       '@emnapi/runtime': ^1.7.1 || 2.0.0-beta.2 || 2.0.0-beta.3 || 2.0.0-beta.4 || 2.0.0-beta.5 || 2.0.0-beta.6
 
-  '@nkzw/eslint-plugin@2.0.0':
-    resolution: {integrity: sha512-IoU8kOqHfnf7se2dGxMD/7RPm6WVjzjOjWSo7FulRx3lJzuZvXioSkT5Nd82l66DH3Pl2whw74lPT1di3KMwFA==}
-    peerDependencies:
-      eslint: '>= 9'
-
   '@nkzw/eslint-plugin@3.0.0':
     resolution: {integrity: sha512-J6Ms/OzUxx7BNBggCKOqFWbESgAJYjvXvekCjjpxVJA2fBv5xOsC5P+2WDYqQUMCvDOU3GxBgG/jrmbqf+/wQA==}
     peerDependencies:
@@ -857,10 +852,22 @@ packages:
       eslint:
         optional: true
 
-  '@nkzw/oxlint-config@2.0.1':
-    resolution: {integrity: sha512-TgQjl5adJlTg10EU8WmvS78Ce7q+Un59Wyd6lq62Vg/pM8GLa2SEuG3koCziDm+pXJ2d+qkuQgcZ0Ton883yBg==}
+  '@nkzw/oxlint-config@4.2.1':
+    resolution: {integrity: sha512-I3AV7Bq8Ix4VoOj/u4BdBQOVcpEaKQe/jl/8djZXG5KYLG6/P9/eSQADKinj5NyAL6Eo9DRvU7frJi8jx47t6w==}
     peerDependencies:
-      oxlint: '>=1.79.0'
+      eslint-plugin-perfectionist: ^5.14.0
+      oxlint: '>=1.94.0'
+      tsrs: '>=0.25.0-ts7.1.0-beta || ^7.1.0-beta.tsrs2'
+      vite-plus: '>=1.7.0'
+    peerDependenciesMeta:
+      eslint-plugin-perfectionist:
+        optional: true
+      oxlint:
+        optional: true
+      tsrs:
+        optional: true
+      vite-plus:
+        optional: true
 
   '@noble/hashes@1.8.0':
     resolution: {integrity: sha512-jCs9ldd7NwzpgXDIf6P3+NrHh9/sD6CQdxHyjQI+h/6rDNo88ypBxxz45UDuZHz9r3tNz7N/VInSVoVdtXEI4A==}
@@ -5846,25 +5853,19 @@ snapshots:
       '@tybys/wasm-util': 0.10.5
     optional: true
 
-  '@nkzw/eslint-plugin@2.0.0(eslint@9.39.3(jiti@2.7.0))':
-    dependencies:
-      eslint: 9.39.3(jiti@2.7.0)
-
   '@nkzw/eslint-plugin@3.0.0(eslint@9.39.3(jiti@2.7.0))':
     optionalDependencies:
       eslint: 9.39.3(jiti@2.7.0)
 
-  '@nkzw/oxlint-config@2.0.1(eslint@9.39.3(jiti@2.7.0))(oxlint@1.99.0)(typescript@5.9.3)':
+  '@nkzw/oxlint-config@4.2.1(eslint-plugin-perfectionist@5.14.0(eslint@9.39.3(jiti@2.7.0))(typescript@5.9.3))(eslint@9.39.3(jiti@2.7.0))(oxlint@1.99.0)':
     dependencies:
-      '@nkzw/eslint-plugin': 2.0.0(eslint@9.39.3(jiti@2.7.0))
+      '@nkzw/eslint-plugin': 3.0.0(eslint@9.39.3(jiti@2.7.0))
       eslint-plugin-no-only-tests: 3.4.0
+    optionalDependencies:
       eslint-plugin-perfectionist: 5.14.0(eslint@9.39.3(jiti@2.7.0))(typescript@5.9.3)
       oxlint: 1.99.0
     transitivePeerDependencies:
-      - '@typescript/native'
       - eslint
-      - supports-color
-      - typescript
 
   '@noble/hashes@1.8.0': {}
 
